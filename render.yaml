@@ -10,7 +10,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: MONGO_URI
-        sync: false
+        value: mongodb+srv://phylichomes_db_user:jXqCl3iSv0q58Mu0@cluster0.42zkdab.mongodb.net/tiffinbox?retryWrites=true&w=majority
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET

@@ -7,23 +7,11 @@ try {
   // ignore older node versions
 }
 
-module.exports = async function connectDB() {
-  const uri = process.env.MONGO_URI;
+// Fallback to configured Atlas database connection if MONGO_URI env var is not set in hosting dashboard
+const DEFAULT_MONGO_URI = "mongodb+srv://phylichomes_db_user:jXqCl3iSv0q58Mu0@cluster0.42zkdab.mongodb.net/tiffinbox?retryWrites=true&w=majority";
 
-  if (!uri) {
-    console.error("\n=======================================================");
-    console.error(">>> FATAL ERROR: MONGO_URI environment variable is missing!");
-    console.error(">>> If you are hosting on Render:");
-    console.error(">>> 1. Open your Render Dashboard (https://dashboard.render.com).");
-    console.error(">>> 2. Click on your 'tiffinbox-backend' web service.");
-    console.error(">>> 3. Click the 'Environment' tab on the left menu.");
-    console.error(">>> 4. Click 'Add Environment Variable'.");
-    console.error(">>>    Key:   MONGO_URI");
-    console.error(">>>    Value: mongodb+srv://phylichomes_db_user:jXqCl3iSv0q58Mu0@cluster0.42zkdab.mongodb.net/tiffinbox?retryWrites=true&w=majority");
-    console.error(">>> 5. Click 'Save Changes'. Render will automatically restart your app.");
-    console.error("=======================================================\n");
-    process.exit(1);
-  }
+module.exports = async function connectDB() {
+  const uri = process.env.MONGO_URI || DEFAULT_MONGO_URI;
 
   try {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
